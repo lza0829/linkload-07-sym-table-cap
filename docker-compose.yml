@@ -1,0 +1,17 @@
+name: linkload
+services:
+  backend:
+    build: ./backend
+    ports: ["12940:12940"]
+    volumes:
+      - linkload_data:/data
+      - ./fixtures:/fixtures:ro
+    environment:
+      数据目录: /data
+      预置目录: /fixtures
+  frontend:
+    build: ./frontend
+    ports: ["7940:80"]
+    depends_on: [backend]
+volumes:
+  linkload_data:
