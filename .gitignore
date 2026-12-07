@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 本地运行数据（测试/手测用临时库，不进工程袋）
+data-smoke/
+backend/data-smoke/
+*.db
+*.db-journal
+
+# 前端构建/依赖（容器内自行 npm install / build）
+frontend/node_modules/
+frontend/dist/
+
+# 系统/编辑器
+.DS_Store

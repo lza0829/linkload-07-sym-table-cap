@@ -160,8 +160,91 @@ th {
 }
 .empty { color: var(--mute); margin: 0.4rem 0 0; }
 
+/* 07 满表闸：同源水位条 + 满表灯 */
+.水闸 {
+  margin-top: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  padding: 0.7rem 0.85rem 0.8rem;
+}
+.水闸-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+.水数 b, .水号 b { color: var(--ink); font-size: 1.02rem; margin: 0 0.15rem; }
+.水数 em { font-style: normal; color: var(--line); margin: 0 0.1rem; }
+.水号 { font-variant-numeric: tabular-nums; }
+.水灯 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+.水灯 .灯 { width: 0.62rem; height: 0.62rem; border-radius: 50%; display: inline-block; }
+.水闸.ok .水灯 { background: #e5f0e9; color: var(--ok); border-color: #b9d6c5; }
+.水闸.ok .dot-ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(47,107,79,0.15); }
+.水闸.full .水灯 { background: #f7e6e2; color: var(--danger); border-color: #d2a39a; }
+.水闸.full .dot-full { background: var(--danger); box-shadow: 0 0 0 3px rgba(163,59,43,0.16); animation: 灯跳 1.6s ease-in-out infinite; }
+.水闸.torn .水灯 { background: #f6ecdd; color: var(--copper-dim); border-color: #ddc3a4; }
+.水闸.torn .dot-torn { background: var(--copper); box-shadow: 0 0 0 3px rgba(184,92,56,0.16); }
+@keyframes 灯跳 { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.水轨 {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #e3e9e4;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.水fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--moss), #5d8a70);
+  transition: width 0.35s ease;
+}
+.水闸.full .水fill { background: linear-gradient(90deg, var(--copper), var(--danger)); }
+.水闸.torn .水fill { background: linear-gradient(90deg, #c98a4b, var(--copper)); }
+.水fault { margin-top: 0.5rem; font-size: 0.84rem; color: var(--danger); }
+
+/* 满表闸页 */
+.gate-page { display: grid; gap: 0.9rem; margin-top: 0.2rem; }
+.gate-actions { align-items: center; }
+button.act.primary { border-color: var(--moss); color: var(--ok); font-weight: 600; }
+button.act.primary:hover { background: #e5f0e9; }
+.符选 {
+  border: 1px solid #c7b1a4;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 0.45rem 0.6rem;
+  font: 500 0.86rem var(--font-body);
+  max-width: 15rem;
+}
+.证卡 {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.8rem 0.9rem;
+}
+.证卡 h3 { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: 1rem; color: var(--copper-dim); }
+.证卡 .证号 { color: var(--danger); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.证链表 tr.row-torn { background: #fbeee9; }
+.证链表 tr.row-void { color: var(--mute); }
+.证链表 tr.row-void td { text-decoration: line-through; text-decoration-color: rgba(92,107,99,0.5); }
+
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
   .rail { flex-direction: row; align-items: center; overflow-x: auto; }
   .rail-nav { flex-direction: row; }
+  .水闸-row { gap: 0.4rem 0.8rem; }
 }

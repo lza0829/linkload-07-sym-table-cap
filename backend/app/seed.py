@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from app.db import connect, data_dir
+from app.modules.满符表拒并 import sym_full_gate as gate
 
 
 DDL = """
@@ -49,5 +50,7 @@ def 初始化库() -> None:
         "INSERT INTO 元(键,值) VALUES('预置件',?) ON CONFLICT(键) DO UPDATE SET 值=excluded.值",
         (raw,),
     )
+    # 07 满表闸：确保满表证表与容量钉/世代键就位（不覆盖已钉容量）。
+    gate.初始化闸(con)
     con.commit()
     con.close()

@@ -1,1 +1,65 @@
-"""空桩：满符表拒并。邻题扩展，底座不实现。"""
+"""满符表拒并 · 工程袋（核心模块 sym_full_gate）。
+
+唯一闸权威：容量钉（元.符表上限）+ 世代锁票；满表证只是同刻落账的证据链，
+不参与拒并判定。详见 ``sym_full_gate`` 模块文档与
+``/workspace/满表工程袋/README.md``。
+"""
+from .sym_full_gate import (
+    CERT_PREFIX,
+    DEFAULT_CAP,
+    ERR_CERT_MISSING,
+    ERR_FULL_MERGE,
+    ERR_LEDGER,
+    ERR_TORN,
+    KEY_CAP,
+    满表拒并Error,
+    初始化闸,
+    钉上限,
+    料袋目录,
+    读料袋,
+    铺料袋,
+    播种料袋,
+    水位摘要,
+    证档,
+    验证链,
+    拉起对账,
+    检残,
+    残清残证,
+    注入半写残证,
+    清空证档,
+    废符号,
+    灌满到顶,
+    闸前验容,
+    闸后落证,
+    清闸账,
+)
+
+__all__ = [
+    "CERT_PREFIX",
+    "DEFAULT_CAP",
+    "ERR_CERT_MISSING",
+    "ERR_FULL_MERGE",
+    "ERR_LEDGER",
+    "ERR_TORN",
+    "KEY_CAP",
+    "满表拒并Error",
+    "初始化闸",
+    "钉上限",
+    "料袋目录",
+    "读料袋",
+    "铺料袋",
+    "播种料袋",
+    "水位摘要",
+    "证档",
+    "验证链",
+    "拉起对账",
+    "检残",
+    "残清残证",
+    "注入半写残证",
+    "清空证档",
+    "废符号",
+    "灌满到顶",
+    "闸前验容",
+    "闸后落证",
+    "清闸账",
+]
